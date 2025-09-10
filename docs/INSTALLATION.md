@@ -47,7 +47,7 @@ sudo dnf install python3 python3-pip ffmpeg curl
 
 ```bash
 # Clone the repository
-git clone https://github.com/yonighansah/media-capture-cli.git
+git clone https://github.com/yonster100/media-capture-cli.git
 cd media-capture-cli
 
 # Create virtual environment
@@ -80,7 +80,7 @@ pip install "media-capture-cli[youtube,all]"
 
 ```bash
 # Clone repository
-git clone https://github.com/yonighansah/media-capture-cli.git
+git clone https://github.com/yonster100/media-capture-cli.git
 cd media-capture-cli
 
 # Install Poetry if not already installed

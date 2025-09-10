@@ -42,7 +42,7 @@ pip install poetry
 
 ### Install from Source
 ```bash
-git clone https://github.com/yonighansah/media-capture-cli.git
+git clone https://github.com/yonster100/media-capture-cli.git
 cd media-capture-cli
 poetry install
 ```
@@ -191,7 +191,7 @@ output/
 
 ### Setup Development Environment
 ```bash
-git clone https://github.com/yonighansah/media-capture-cli.git
+git clone https://github.com/yonster100/media-capture-cli.git
 cd media-capture-cli
 poetry install --with dev
 ```
@@ -261,4 +261,4 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ---
 
-**Built by [Yoni Ghansah](https://github.com/yonighansah)** - Demonstrating expertise in Python, CLI development, async programming, and production system design.
+**Built by [Yoni Ghansah](https://github.com/yonster100)** - Demonstrating expertise in Python, CLI development, async programming, and production system design.
