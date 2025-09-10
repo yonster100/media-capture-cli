@@ -145,8 +145,7 @@ async def run_async(
     if dry_run or len(licensed_sources) <= 10:
         console.print("\n[blue]Sources to process:[/blue]")
         for source in licensed_sources:
-            provider_emoji = {"radio": "📻", "youtube": "🎥", "youtube_channel": "📺"}.get(source.provider, "📄")
-            console.print(f"  {provider_emoji} {source.id} ({source.provider})")
+            console.print(f"  • {source.id} ({source.provider})")
     
     if dry_run:
         console.print(f"\n[green]Dry run complete - would process {len(licensed_sources)} sources[/green]")
@@ -246,11 +245,11 @@ async def _display_status(catalog, provider_filter: Optional[str]) -> None:
     for source in sources:
         # Determine status
         if not getattr(source, 'enabled', True):
-            status = Text("⏸ Disabled", style="dim")
+            status = Text("Disabled", style="dim")
         elif not getattr(source, 'license_granted', False):
-            status = Text("🚫 No License", style="red")
+            status = Text("No License", style="red")
         else:
-            status = Text("✓ Ready", style="green")
+            status = Text("Ready", style="green")
         
         # License status
         license_granted = getattr(source, 'license_granted', False)
@@ -301,18 +300,18 @@ def check_deps() -> None:
     
     console.print()
     if all_available:
-        console.print("[green]🎉 All dependencies ready![/green]")
+        console.print("[green]All dependencies ready![/green]")
     else:
-        console.print("[yellow]⚠️ Some dependencies missing - install them before proceeding[/yellow]")
+        console.print("[yellow]Some dependencies missing - install them before proceeding[/yellow]")
         
         # Show capability summary
         console.print("\n[blue]Available capabilities:[/blue]")
         basic_deps = ["ffmpeg", "ffprobe"]
         if all(deps_status.get(dep, (False, ""))[0] for dep in basic_deps):
-            console.print("[green]📻 Radio capture ready[/green]")
+            console.print("[green]Radio capture ready[/green]")
         
         if deps_status.get("yt-dlp", (False, ""))[0]:
-            console.print("[green]🎥 YouTube capture ready[/green]")
+            console.print("[green]YouTube capture ready[/green]")
 
 
 @app.command()
@@ -323,32 +322,28 @@ def providers() -> None:
     providers_info = [
         {
             "name": "radio",
-            "emoji": "📻",
             "description": "Live radio stream recording with automatic segmentation",
             "requirements": ["ffmpeg", "stream_url"],
         },
         {
             "name": "youtube", 
-            "emoji": "🎥",
             "description": "YouTube video downloading with audio extraction",
             "requirements": ["yt-dlp", "license_granted=true", "--enable-youtube flag"],
         },
         {
             "name": "youtube_channel",
-            "emoji": "📺", 
             "description": "Bulk YouTube channel processing",
             "requirements": ["yt-dlp", "license_granted=true", "--enable-youtube flag"],
         },
         {
             "name": "http_file",
-            "emoji": "🔗",
             "description": "Direct HTTP file downloads with resume support",
             "requirements": ["license_granted=true"],
         },
     ]
     
     for provider in providers_info:
-        console.print(f"{provider['emoji']} [cyan]{provider['name']}[/cyan]")
+        console.print(f"[cyan]{provider['name']}[/cyan]")
         console.print(f"  {provider['description']}")
         console.print(f"  Requirements: {', '.join(provider['requirements'])}")
         console.print()

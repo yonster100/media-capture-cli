@@ -4,14 +4,14 @@
 
 A robust, production-ready CLI application for capturing and processing audio/video content from multiple sources including live radio streams, YouTube videos, podcasts, and direct media files. Built with Python and designed for scalability, reliability, and ease of use.
 
-## 🚀 Features
+## Features
 
 ### Multi-Source Support
-- **📻 Live Radio Streams**: Continuous recording with automatic segmentation
-- **🎥 YouTube Integration**: Video/playlist downloading with audio extraction
-- **📱 Social Media**: TikTok video processing
-- **📡 RSS/Podcasts**: Feed-based content with incremental sync
-- **🔗 Direct Downloads**: HTTP file downloads with resume support
+- **Live Radio Streams**: Continuous recording with automatic segmentation
+- **YouTube Integration**: Video/playlist downloading with audio extraction
+- **Social Media**: TikTok video processing
+- **RSS/Podcasts**: Feed-based content with incremental sync
+- **Direct Downloads**: HTTP file downloads with resume support
 
 ### Professional Features
 - **Async Processing**: High-performance concurrent downloads
@@ -27,7 +27,7 @@ A robust, production-ready CLI application for capturing and processing audio/vi
 - **Flexible Filtering**: Advanced source selection and exclusion
 - **Dry Run Mode**: Preview operations before execution
 
-## 📦 Installation
+## Installation
 
 ### Prerequisites
 ```bash
@@ -52,7 +52,7 @@ poetry install
 media-capture check-deps
 ```
 
-## 🎯 Quick Start
+## Quick Start
 
 ### Basic Usage
 ```bash
@@ -93,7 +93,7 @@ media-capture resolve-urls \
   --update
 ```
 
-## 📋 Command Reference
+## Command Reference
 
 ### Core Commands
 
@@ -116,7 +116,7 @@ media-capture resolve-urls \
 | `--radio-only` | Only process radio sources | False |
 | `--enable-youtube` | Enable YouTube downloads | False |
 
-## ⚙️ Configuration
+## Configuration
 
 ### Source Configuration (YAML)
 ```yaml
@@ -148,7 +148,7 @@ export ENABLE_YTDLP=true
 export LOG_LEVEL=INFO
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 ### Core Components
 - **CLI Layer**: Typer-based command interface with rich output
@@ -165,7 +165,7 @@ export LOG_LEVEL=INFO
 - `rss`: Podcast/feed processing
 - `http_file`: Direct file downloads
 
-## 📊 Output Format
+## Output Format
 
 ### Directory Structure
 ```
@@ -187,7 +187,7 @@ output/
 - **Quality**: Broadcast-quality with validation
 - **Metadata**: Rich tagging with source information
 
-## 🛠️ Development
+## Development
 
 ### Setup Development Environment
 ```bash
@@ -221,7 +221,7 @@ media_capture/
 └── utils.py           # Common utilities
 ```
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -235,11 +235,11 @@ media_capture/
 - Update documentation for API changes
 - Use type hints throughout
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](LICENSE) file for details.
 
-## 🏆 Technical Highlights
+## Technical Highlights
 
 ### Performance Features
 - **Async Architecture**: Built on asyncio for high concurrency
