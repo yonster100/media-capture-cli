@@ -1,0 +1,54 @@
+# Sample Media Sources Configuration
+# This file demonstrates various source types supported by Media Capture CLI
+
+sources:
+  # Radio Stream Example
+  - id: example_radio_station
+    provider: radio
+    name: "Example FM Radio"
+    stream_url: "https://stream.example.com/live.mp3"
+    enabled: true
+    license_granted: false  # Set to true when you have permission
+    langs_hint: ["en"]
+    description: "Example radio station for demonstration"
+    tags: ["radio", "live", "music"]
+
+  # YouTube Video Example
+  - id: sample_youtube_video
+    provider: youtube
+    name: "Sample YouTube Video"
+    youtube_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    enabled: true
+    license_granted: false  # Set to true when you have permission
+    langs_hint: ["en"]
+    description: "Single YouTube video download"
+    tags: ["youtube", "video", "sample"]
+
+  # YouTube Channel Example
+  - id: sample_youtube_channel
+    provider: youtube_channel
+    name: "Sample YouTube Channel"
+    channel_url: "https://www.youtube.com/@example"
+    enabled: false  # Disabled by default
+    license_granted: false  # Set to true when you have permission
+    langs_hint: ["en"]
+    description: "YouTube channel for bulk processing"
+    tags: ["youtube", "channel", "bulk"]
+
+  # HTTP File Download Example
+  - id: sample_audio_file
+    provider: http_file
+    name: "Sample Audio File"
+    file_url: "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav"
+    enabled: true
+    license_granted: false  # Set to true when you have permission
+    langs_hint: ["en"]
+    description: "Direct audio file download"
+    tags: ["http", "audio", "direct"]
+
+# Configuration Notes:
+# 1. Set license_granted=true only for sources you have explicit permission to use
+# 2. Use --enable-youtube flag when running to process YouTube sources
+# 3. Radio sources will create continuous recordings in hourly segments
+# 4. YouTube sources require yt-dlp to be installed
+# 5. All sources respect the enabled flag - set to false to skip
